@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: notices
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-demo123}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  web:
+    build: ../app
+    image: campusnotice:1.0
+    environment:
+      DB_HOST: db
+      DB_NAME: notices
+      DB_PASSWORD: ${DB_PASSWORD:-demo123}
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
